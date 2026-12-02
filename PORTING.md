@@ -8,13 +8,13 @@ Target: Minecraft 26.3, Fabric Loader, Fabric API, Java 25.
 - Read one subsystem in the 1.20.1 source, then rewrite it against Fabric and the 26.3 Minecraft API. No bulk copying of Forge or NeoForge code.
 - The NeoForge 26.1 community ports by justduck25 are used only to see how vanilla APIs changed between 1.20.1 and 26.x. Any approach taken from them is credited in the commit and here.
 - Mod ids stay `mantle` and `tconstruct` (decision D-01) so existing data packs and tags keep working.
-- Each milestone lives on its own branch and only merges when it builds, the dev client boots and tests pass.
+- Each milestone lives on its own branch and only merges when it builds, the dev client boots and tests pass. Branch names end with the versions they target (`-m<minecraft>-fl<fabric loader>-fa<fabric api>-j<java>`, see README), so a later port to newer versions gets its own branches.
 
 ## Milestones
 
 | ID | Scope | Status |
 |---|---|---|
-| M1 | Mantle core: registries, helpers, config, networking | planned |
+| M1 | Mantle core: registries, helpers, data loading, config, networking, commands, events | done, merged into `main` 2026-12-02 (branch `feat/m1-mantle-core-m26.3-fl0.20.1-fa0.165.0-j25`) |
 | M2 | Tinkers skeleton: registries, items, blocks, tags, creative tab | planned |
 | M3 | Tool data model: materials, parts, stats, modifiers, tool stack data, tooltips | planned |
 | M4 | Crafting: part builder, tinker station, patterns, recipes, loot | planned |
