@@ -8,11 +8,12 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
+
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.util.Collection;
 import java.util.Locale;
@@ -96,9 +97,9 @@ public class HungerCommand {
       // log success
       if (players.size() == 1) {
         Player player = players.iterator().next();
-        context.getSource().sendSuccess(() -> Component.translatable("command.mantle.hunger." + name + ".single", player.getName(), hunger), true);
+        context.getSource().sendSuccess(() -> TranslationHelper.translatable("command.mantle.hunger." + name + ".single", player.getName(), hunger), true);
       } else {
-        context.getSource().sendSuccess(() -> Component.translatable("command.mantle.hunger." + name + ".multiple", players.size(), hunger), true);
+        context.getSource().sendSuccess(() -> TranslationHelper.translatable("command.mantle.hunger." + name + ".multiple", players.size(), hunger), true);
       }
       return players.size();
     }

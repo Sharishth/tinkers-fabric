@@ -10,6 +10,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import slimeknights.mantle.command.argument.TagSource;
 import slimeknights.mantle.command.argument.TagSourceArgument;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.util.Collection;
 
@@ -18,7 +19,7 @@ public class ViewTagCommand {
   /** Tag has no values */
   private static final Component EMPTY = Component.translatable("command.mantle.tag.empty");
   /** Tag type cannot be found */
-  protected static final Dynamic2CommandExceptionType TAG_NOT_FOUND = new Dynamic2CommandExceptionType((type, name) -> Component.translatable("command.mantle.tag.not_found", type, name));
+  protected static final Dynamic2CommandExceptionType TAG_NOT_FOUND = new Dynamic2CommandExceptionType((type, name) -> TranslationHelper.translatable("command.mantle.tag.not_found", type, name));
 
   /**
    * Registers this sub command with the root command
@@ -42,7 +43,7 @@ public class ViewTagCommand {
       throw TAG_NOT_FOUND.create(registry.key().identifier(), name);
     }
     // start building output message
-    MutableComponent output = Component.translatable("command.mantle.view_tag.success", registry.key().identifier(), name);
+    MutableComponent output = TranslationHelper.translatable("command.mantle.view_tag.success", registry.key().identifier(), name);
 
     // if no values, print empty
     if (values.isEmpty()) {

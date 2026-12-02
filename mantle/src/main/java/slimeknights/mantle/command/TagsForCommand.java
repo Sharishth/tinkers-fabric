@@ -45,6 +45,7 @@ import org.jspecify.annotations.Nullable;
 import slimeknights.mantle.command.argument.RegistryTagSource;
 import slimeknights.mantle.command.argument.TagSource;
 import slimeknights.mantle.command.argument.TagSourceArgument;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.util.Comparator;
 import java.util.List;
@@ -53,7 +54,7 @@ import java.util.Optional;
 /** Command to list all tags for an entry */
 public class TagsForCommand {
   /** Tag type cannot be found */
-  protected static final Dynamic2CommandExceptionType VALUE_NOT_FOUND = new Dynamic2CommandExceptionType((type, name) -> Component.translatable("command.mantle.tags_for.not_found", type, name));
+  protected static final Dynamic2CommandExceptionType VALUE_NOT_FOUND = new Dynamic2CommandExceptionType((type, name) -> TranslationHelper.translatable("command.mantle.tags_for.not_found", type, name));
   /** Sorts tag ids by namespace, then path, like upstream's compareNamespaced */
   private static final Comparator<Identifier> NAMESPACED_ORDER = Comparator.comparing(Identifier::getNamespace).thenComparing(Identifier::getPath);
   /** Partial tick for server side ray casts */
@@ -134,7 +135,7 @@ public class TagsForCommand {
 
   /** Sends the tag list for one value, sorted by namespace */
   private static int printTags(CommandContext<CommandSourceStack> context, ResourceKey<? extends Registry<?>> registryKey, @Nullable Identifier key, List<Identifier> tags) {
-    MutableComponent output = Component.translatable("command.mantle.tags_for.success", registryKey.identifier(), String.valueOf(key));
+    MutableComponent output = TranslationHelper.translatable("command.mantle.tags_for.success", registryKey.identifier(), String.valueOf(key));
     if (tags.isEmpty()) {
       output.append("\n* ").append(NO_TAGS);
     } else {

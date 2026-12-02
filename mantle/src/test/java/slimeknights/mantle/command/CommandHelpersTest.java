@@ -23,6 +23,7 @@ import slimeknights.mantle.command.HungerCommand.Operation;
 import slimeknights.mantle.command.tags.ModifyTagCommand.Action;
 import slimeknights.mantle.command.tags.ModifyTagCommand.TagContents;
 import slimeknights.mantle.util.JsonHelper;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -170,6 +171,20 @@ class CommandHelpersTest {
     for (String escape : List.of("data/minecraft/../../../ops.json", "../ops.json", "data/./x.json", "data//x.json", "data/../x.json", "/abs.json", "C:/x.json")) {
       assertThrows(CommandSyntaxException.class, () -> GeneratePackHelper.resolveInside(pack, escape), escape);
     }
+  }
+
+  @Test
+  void translationArgsAreSendable() {
+    Identifier stick = Identifier.withDefaultNamespace("stick");
+    Component asComponent = assertInstanceOf(Component.class, TranslationHelper.translationArg(stick), "ids become components");
+    assertEquals("minecraft:stick", asComponent.getString());
+    assertEquals("C:" + java.io.File.separator + "x", TranslationHelper.translationArg(Path.of("C:", "x")), "other objects become text");
+    assertEquals("null", TranslationHelper.translationArg(null));
+    Component literal = Component.literal("kept");
+    assertEquals(literal, TranslationHelper.translationArg(literal));
+    assertEquals(3, TranslationHelper.translationArg(3));
+    assertEquals(true, TranslationHelper.translationArg(true));
+    assertEquals("text", TranslationHelper.translationArg("text"));
   }
 
   @Test

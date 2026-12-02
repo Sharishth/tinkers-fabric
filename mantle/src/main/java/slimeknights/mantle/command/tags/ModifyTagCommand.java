@@ -20,6 +20,7 @@ import slimeknights.mantle.command.argument.ResourceOrTagKeyArgument;
 import slimeknights.mantle.command.argument.TagSource;
 import slimeknights.mantle.command.argument.TagSourceArgument;
 import slimeknights.mantle.util.JsonHelper;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -36,8 +37,8 @@ import java.util.Locale;
  * Removals are written as Fabric's {@code fabric:remove} list, which Fabric applies when tags load.
  */
 public class ModifyTagCommand {
-  private static final Dynamic2CommandExceptionType ERROR_READING_TAG = new Dynamic2CommandExceptionType((type, name) -> Component.translatable("command.mantle.modify_tag.read_error", type, name));
-  private static final Dynamic2CommandExceptionType ERROR_WRITING_TAG = new Dynamic2CommandExceptionType((type, name) -> Component.translatable("command.mantle.modify_tag.write_error", type, name));
+  private static final Dynamic2CommandExceptionType ERROR_READING_TAG = new Dynamic2CommandExceptionType((type, name) -> TranslationHelper.translatable("command.mantle.modify_tag.read_error", type, name));
+  private static final Dynamic2CommandExceptionType ERROR_WRITING_TAG = new Dynamic2CommandExceptionType((type, name) -> TranslationHelper.translatable("command.mantle.modify_tag.write_error", type, name));
 
   /**
    * Registers this sub command with the root command
@@ -158,7 +159,7 @@ public class ModifyTagCommand {
     }
 
     // success
-    source.sendSuccess(() -> Component.translatable(
+    source.sendSuccess(() -> TranslationHelper.translatable(
       "command.mantle.modify_tag.success." + action.name().toLowerCase(Locale.ROOT),
       entry.toString(), regName, tagComponent(tag, tagPath), GeneratePackHelper.getOutputComponent(pack)), true);
     return changed;
@@ -179,7 +180,7 @@ public class ModifyTagCommand {
     saveTag(regName, tag, tagPath, new TagContents(List.of(), List.of(), true));
 
     // success
-    source.sendSuccess(() -> Component.translatable("command.mantle.modify_tag.success.clear", regName, tagComponent(tag, tagPath), GeneratePackHelper.getOutputComponent(pack)), true);
+    source.sendSuccess(() -> TranslationHelper.translatable("command.mantle.modify_tag.success.clear", regName, tagComponent(tag, tagPath), GeneratePackHelper.getOutputComponent(pack)), true);
     return 0;
   }
 

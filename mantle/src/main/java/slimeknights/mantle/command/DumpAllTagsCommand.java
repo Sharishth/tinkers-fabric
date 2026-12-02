@@ -5,7 +5,6 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -14,6 +13,7 @@ import slimeknights.mantle.command.DumpTagCommand.TagEntrySource;
 import slimeknights.mantle.command.argument.TagSource;
 import slimeknights.mantle.command.argument.TagSourceArgument;
 import slimeknights.mantle.util.JsonHelper;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -46,7 +46,7 @@ public class DumpAllTagsCommand {
     Path output = getOutputPath(context);
     int tagsDumped = TagSourceArgument.allSources(context).mapToInt(reg -> runForFolder(context, reg, output)).sum();
     // print the output path
-    context.getSource().sendSuccess(() -> Component.translatable("command.mantle.dump_all_tags.success", GeneratePackHelper.getOutputComponent(output)), true);
+    context.getSource().sendSuccess(() -> TranslationHelper.translatable("command.mantle.dump_all_tags.success", GeneratePackHelper.getOutputComponent(output)), true);
     return tagsDumped;
   }
 
@@ -56,7 +56,7 @@ public class DumpAllTagsCommand {
     TagSource<?> registry = TagSourceArgument.get(context);
     int result = runForFolder(context, registry, output);
     // print result
-    context.getSource().sendSuccess(() -> Component.translatable("command.mantle.dump_all_tags.type_success", registry.key().identifier(), GeneratePackHelper.getOutputComponent(output)), true);
+    context.getSource().sendSuccess(() -> TranslationHelper.translatable("command.mantle.dump_all_tags.type_success", registry.key().identifier(), GeneratePackHelper.getOutputComponent(output)), true);
     return result;
   }
 

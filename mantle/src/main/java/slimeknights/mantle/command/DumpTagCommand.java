@@ -21,6 +21,7 @@ import slimeknights.mantle.Mantle;
 import slimeknights.mantle.command.argument.TagSource;
 import slimeknights.mantle.command.argument.TagSourceArgument;
 import slimeknights.mantle.util.JsonHelper;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -185,17 +186,17 @@ public class DumpTagCommand {
         // save creates a file in the data dump location of the tag at the proper path
         Path output = GeneratePackHelper.resolveInside(DumpAllTagsCommand.getOutputPath(context), path.getNamespace() + "/" + path.getPath());
         saveTag(list, output);
-        context.getSource().sendSuccess(() -> Component.translatable("command.mantle.dump_tag.success_log", regName, name, GeneratePackHelper.getOutputComponent(output)), true);
+        context.getSource().sendSuccess(() -> TranslationHelper.translatable("command.mantle.dump_tag.success_log", regName, name, GeneratePackHelper.getOutputComponent(output)), true);
       }
       case LOG -> {
         // log writes the merged JSON to the console
-        Component message = Component.translatable("command.mantle.dump_tag.success", regName, name);
+        Component message = TranslationHelper.translatable("command.mantle.dump_tag.success", regName, name);
         context.getSource().sendSuccess(() -> message, true);
         Mantle.logger.info("Tag dump of {} tag '{}':\n{}", regName, name, tagToJson(list));
       }
       case SOURCES -> {
         // sources prints a list of each entry and the source of the entry
-        Component message = Component.translatable("command.mantle.dump_tag.success", regName, name);
+        Component message = TranslationHelper.translatable("command.mantle.dump_tag.success", regName, name);
         context.getSource().sendSuccess(() -> message, true);
         Mantle.logger.info(describeSources(regName, name, list));
       }

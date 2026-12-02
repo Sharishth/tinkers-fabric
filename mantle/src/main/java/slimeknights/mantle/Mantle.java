@@ -16,6 +16,7 @@ import slimeknights.mantle.network.MantleNetwork;
 import slimeknights.mantle.registration.RegistrationHelper;
 import slimeknights.mantle.registration.deferred.RegistrationQueue;
 import slimeknights.mantle.util.OffhandCooldownTracker;
+import slimeknights.mantle.util.TranslationHelper;
 
 /**
  * Central mod object for Mantle.
@@ -115,6 +116,7 @@ public class Mantle implements ModInitializer {
    * @return  Translatable component
    */
   public static MutableComponent makeComponent(String base, String name, Object... args) {
-    return Component.translatable(makeDescriptionId(base, name), args);
+    // ids and other objects become arguments players can receive (A-008)
+    return TranslationHelper.translatable(makeDescriptionId(base, name), args);
   }
 }

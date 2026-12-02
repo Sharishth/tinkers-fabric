@@ -17,7 +17,6 @@ import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -45,6 +44,7 @@ import slimeknights.mantle.data.predicate.item.ItemPredicate;
 import slimeknights.mantle.util.JsonHelper;
 import slimeknights.mantle.util.typed.TypedMap;
 import slimeknights.mantle.util.typed.TypedMapBuilder;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -307,7 +307,7 @@ public class RemoveRecipesCommand {
 
     // send success
     float time = (System.nanoTime() - startTime) / RemoveDataCommand.NANOS_PER_SECOND;
-    context.getSource().sendSuccess(() -> Component.translatable(KEY_SUCCESS, recipeSuccesses, time, GeneratePackHelper.getOutputComponent(pack)), true);
+    context.getSource().sendSuccess(() -> TranslationHelper.translatable(KEY_SUCCESS, recipeSuccesses, time, GeneratePackHelper.getOutputComponent(pack)), true);
     return recipeSuccesses + advancementSuccesses;
   }
 }

@@ -12,11 +12,11 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.synchronization.SuggestionProviders;
 import net.minecraft.core.Registry;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import org.jetbrains.annotations.ApiStatus.Internal;
+import slimeknights.mantle.util.TranslationHelper;
 
 import static slimeknights.mantle.Mantle.getResource;
 
@@ -26,7 +26,7 @@ import static slimeknights.mantle.Mantle.getResource;
  */
 public class RegistryArgument {
   /* Name is invalid */
-  private static final DynamicCommandExceptionType NOT_FOUND = new DynamicCommandExceptionType(name -> Component.translatable("command.mantle.registry.not_found", name));
+  private static final DynamicCommandExceptionType NOT_FOUND = new DynamicCommandExceptionType(name -> TranslationHelper.translatable("command.mantle.registry.not_found", name));
   /** Name of the registry argument in every command using these helpers */
   private static final String REGISTRY_ARGUMENT = "type";
 

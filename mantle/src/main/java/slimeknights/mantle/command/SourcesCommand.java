@@ -16,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import slimeknights.mantle.Mantle;
+import slimeknights.mantle.util.TranslationHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,7 +72,7 @@ public class SourcesCommand {
 
   /** Builds the message listing each pack holding the file */
   public static Component sourcesMessage(Identifier path, List<String> packs) {
-    MutableComponent component = Component.translatable("command.mantle.sources.success", path);
+    MutableComponent component = TranslationHelper.translatable("command.mantle.sources.success", path);
     for (String pack : packs) {
       component.append(Component.literal("\n* " + (pack.isEmpty() ? UNNAMED_PACK : pack)));
     }

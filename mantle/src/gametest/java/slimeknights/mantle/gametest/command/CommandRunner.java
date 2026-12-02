@@ -2,12 +2,16 @@ package slimeknights.mantle.gametest.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import io.netty.buffer.Unpooled;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionSet;
 
@@ -52,14 +56,31 @@ final class CommandRunner implements CommandSource {
     }
   }
 
-  /** Checks that the command is refused or fails to parse */
+  /** Checks that the command is refused or fails to parse; the error a player would see must also encode */
   boolean fails(String command) {
     messages.clear();
     try {
       dispatcher.execute(command, source);
       return false;
     } catch (CommandSyntaxException e) {
+      assertEncodes(ComponentUtils.fromMessage(e.getRawMessage()));
       return true;
+    }
+  }
+
+  /**
+   * Encodes the message as the system chat packet a remote player would receive.
+   * WHY: 26.3 only encodes translation arguments that are text, numbers, booleans or components; anything else
+   * (an Identifier) makes the server skip the packet, so the player never sees the message.
+   */
+  private void assertEncodes(Component message) {
+    RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+    try {
+      ClientboundSystemChatPacket.STREAM_CODEC.encode(buffer, new ClientboundSystemChatPacket(message, false));
+    } catch (RuntimeException e) {
+      throw new GameTestAssertException(Component.literal("message cannot be sent to a player: " + e.getMessage()), (int) helper.getTick());
+    } finally {
+      buffer.release();
     }
   }
 
@@ -89,6 +110,7 @@ final class CommandRunner implements CommandSource {
 
   @Override
   public void sendSystemMessage(Component message) {
+    assertEncodes(message);
     messages.add(message);
   }
 
