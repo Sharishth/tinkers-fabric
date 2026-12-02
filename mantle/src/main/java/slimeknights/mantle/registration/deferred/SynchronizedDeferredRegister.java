@@ -89,9 +89,22 @@ public class SynchronizedDeferredRegister<T> {
   synchronized void registerEntries() {
     Registry<T> registry = lookupRegistry();
     for (Entry<T, ?> entry : entries) {
-      entry.registerInto(registry);
+      entry.registerInto(this, registry);
     }
     flushed = true;
+  }
+
+  /**
+   * Puts one created entry into the registry.
+   * WHY overridable: some Fabric APIs register an entry and do more in the same call (ArgumentTypeRegistry also maps
+   * the argument class), so the register for such a registry routes the write through that API instead.
+   * @param registry  Registry this register targets
+   * @param key       Key of the entry
+   * @param value     Entry created by its supplier
+   * @return  Holder of the registered entry
+   */
+  protected Holder.Reference<T> registerValue(Registry<T> registry, ResourceKey<T> key, T value) {
+    return Registry.registerForHolder(registry, key, value);
   }
 
   /** Runs the tasks from {@link #afterFlush(Runnable)} once, in the order they were added */
@@ -126,7 +139,7 @@ public class SynchronizedDeferredRegister<T> {
     }
 
     @SuppressWarnings("unchecked")
-    private void registerInto(Registry<T> registry) {
+    private void registerInto(SynchronizedDeferredRegister<T> owner, Registry<T> registry) {
       I value;
       try {
         value = supplier.get();
@@ -136,7 +149,7 @@ public class SynchronizedDeferredRegister<T> {
       if (value == null) {
         throw new IllegalStateException("Supplier returned null for registry entry " + key.identifier());
       }
-      Holder.Reference<I> holder = Registry.registerForHolder(registry, key, value);
+      Holder.Reference<T> holder = owner.registerValue(registry, key, value);
       // WHY: vanilla Items.registerItem fills Item.BY_BLOCK for block items; without it Block.asItem() returns air
       if (value instanceof BlockItem blockItem) {
         blockItem.registerBlocks(Item.BY_BLOCK, blockItem);

@@ -20,14 +20,14 @@ import java.util.UUID;
  * WHY: 26.3 deprecates GameTestHelper's mock player helpers for removal. The connection is built like Fabric's
  * FakePlayer builds its own: a Connection without a channel, which is not in-memory, so it stands in for a remote client.
  */
-final class TestPlayers {
+public final class TestPlayers {
   /** Name for every test player; the UUID keeps them apart */
   private static final String NAME = "mantle_test";
 
   private TestPlayers() {}
 
   /** Creates a player in the test level whose packets go nowhere */
-  static ServerPlayer create(GameTestHelper helper) {
+  public static ServerPlayer create(GameTestHelper helper) {
     ServerLevel level = helper.getLevel();
     GameProfile profile = new GameProfile(UUID.randomUUID(), NAME);
     ServerPlayer player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault());

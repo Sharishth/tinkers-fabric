@@ -1,8 +1,12 @@
 package slimeknights.mantle.gametest.registration;
 
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -25,6 +29,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import slimeknights.mantle.registration.deferred.ArgumentTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.AttributeDeferredRegister;
 import slimeknights.mantle.registration.deferred.BlockDeferredRegister;
 import slimeknights.mantle.registration.deferred.BlockEntityTypeDeferredRegister;
@@ -97,10 +102,15 @@ public class RegistrationTestContent implements ModInitializer {
   /** Never burns, like Tinkers' slimewoods */
   public static final WoodBlockObject FIREPROOF_WOOD = BLOCKS.registerWood("test_fireproof_wood", variant -> BlockBehaviour.Properties.of(), false);
 
+  /* T-17 content */
+  public static final ArgumentTypeDeferredRegister ARGUMENT_TYPES = new ArgumentTypeDeferredRegister(NAMESPACE);
+  public static final RegistryObject<SingletonArgumentInfo<TestArgument>> TEST_ARGUMENT = ARGUMENT_TYPES.registerSingleton("test_argument", TestArgument.class, TestArgument::new);
+
   @Override
   public void onInitialize() {
     // WHY items queued before blocks: proves the queue reorders registries the way Forge events did
     ITEMS.register();
+    ARGUMENT_TYPES.register();
     BLOCKS.register();
     ENTITIES.register();
     BLOCK_ENTITIES.register();
@@ -117,6 +127,14 @@ public class RegistrationTestContent implements ModInitializer {
   public static class TestBlockEntity extends BlockEntity {
     public TestBlockEntity(BlockPos pos, BlockState state) {
       super(TEST_BLOCK_ENTITY.get(), pos, state);
+    }
+  }
+
+  /** Argument type for the argument type register test; reads a whole number */
+  public static class TestArgument implements ArgumentType<Integer> {
+    @Override
+    public Integer parse(StringReader reader) throws CommandSyntaxException {
+      return reader.readInt();
     }
   }
 

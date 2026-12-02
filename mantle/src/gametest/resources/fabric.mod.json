@@ -21,7 +21,9 @@
 			"slimeknights.mantle.gametest.data.PredicateGameTest",
 			"slimeknights.mantle.gametest.data.UtilGameTest",
 			"slimeknights.mantle.gametest.data.ReloadListenerGameTest",
-			"slimeknights.mantle.gametest.network.NetworkGameTest"
+			"slimeknights.mantle.gametest.network.NetworkGameTest",
+			"slimeknights.mantle.gametest.command.CommandGameTest",
+			"slimeknights.mantle.gametest.command.GeneratedPackGameTest"
 		]
 	},
 	"depends": {

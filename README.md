@@ -15,7 +15,7 @@ An **unofficial**, community-made port of [Tinkers' Construct](https://github.co
 
 The goal is feature parity with Tinkers' Construct 3.x (Forge 1.20.1), rewritten for Fabric:
 
-- Mantle library: registries, helpers, config, networking, book system
+- Mantle library: registries, helpers, config, networking, book system, and the `/mantle` debug and data pack commands (client-only ones under `/mantle_client`)
 - Modular tools and armor: materials, parts, stats, modifiers
 - Part builder, tinker station, patterns and casts
 - Smeltery, foundry, melter, casting and tanks (Fabric Transfer API)

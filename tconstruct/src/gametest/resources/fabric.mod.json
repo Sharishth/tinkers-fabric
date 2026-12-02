@@ -17,7 +17,8 @@
 		],
 		"fabric-client-gametest": [
 			"slimeknights.tconstruct.gametest.TConstructBootClientGameTest",
-			"slimeknights.tconstruct.gametest.network.NetworkClientGameTest"
+			"slimeknights.tconstruct.gametest.network.NetworkClientGameTest",
+			"slimeknights.tconstruct.gametest.command.CommandClientGameTest"
 		]
 	},
 	"depends": {

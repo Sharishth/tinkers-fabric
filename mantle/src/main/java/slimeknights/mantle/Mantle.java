@@ -1,15 +1,19 @@
 package slimeknights.mantle;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import slimeknights.mantle.command.MantleCommand;
+import slimeknights.mantle.command.argument.ResourceOrTagKeyArgument;
 import slimeknights.mantle.config.Config;
 import slimeknights.mantle.data.predicate.MantlePredicates;
 import slimeknights.mantle.network.MantleNetwork;
+import slimeknights.mantle.registration.RegistrationHelper;
 
 /**
  * Central mod object for Mantle.
@@ -36,13 +40,24 @@ public class Mantle implements ModInitializer {
     MantlePredicates.register();
     // payload types must be known on both sides before any send, and this entrypoint runs on both
     MantleNetwork.registerPackets();
-    // TODO(T-17): MantleCommand.init and resource_or_tag_key argument type
+    registerArgumentTypes();
+    MantleCommand.init();
     // TODO(T-18): soulbound events (MantleEvents) and OffhandCooldownTracker
     // TODO(T-44): recipe conditions, ingredients, TagPreference.init
     // TODO(T-45): LootTableInjector.init and global loot modifiers
     // TODO(T-50): FluidContainerTransferManager init and transfer deserializers
     // TODO(T-73): LecternBookItem right click on lecterns
     logger.info("Mantle initialized");
+  }
+
+  /**
+   * Registers Mantle's command argument types.
+   * WHY Fabric's ArgumentTypeRegistry: vanilla's registerByClass is private in 26.3, and the class mapping is what
+   * lets the server describe the argument to clients.
+   */
+  private static void registerArgumentTypes() {
+    ArgumentTypeRegistry.registerArgumentType(getResource("resource_or_tag_key"),
+      RegistrationHelper.genericArgumentType(ResourceOrTagKeyArgument.class), new ResourceOrTagKeyArgument.Info<>());
   }
 
   /**
