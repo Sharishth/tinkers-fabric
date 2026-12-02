@@ -33,6 +33,7 @@ Tinkers Fabric dev script (needs Java $REQUIRED_JAVA, from gradle.properties)
   build        Compile, unit tests and server GameTests
   test         Unit tests and server GameTests only
   client-test  Client game test: boots to title, opens a world, saves screenshots
+               (with TF_ACCEPT_EULA=1 also joins an in-process dedicated server)
   client       Start the dev client (tconstruct + mantle)
   server       Start the dev server (needs TF_ACCEPT_EULA=1, see below)
   all          reset, build, client-test: full fresh verification
@@ -70,6 +71,17 @@ require_java() {
 
 gradle() {
   sh ./gradlew "$@"
+}
+
+# Client game tests pass the EULA flag only with TF_ACCEPT_EULA=1, the same switch as the dev server;
+# without it the dedicated server client game test is skipped.
+client_game_test() {
+  if [ "${TF_ACCEPT_EULA:-}" = "1" ]; then
+    gradle :tconstruct:runClientGameTest -Pminecraft_eula=true
+  else
+    echo "Note: TF_ACCEPT_EULA is not 1, so the dedicated server client game test is skipped."
+    gradle :tconstruct:runClientGameTest
+  fi
 }
 
 remove_run_dirs() {
@@ -111,7 +123,7 @@ case "$command" in
     gradle test :mantle:runGameTest :tconstruct:runGameTest
     ;;
   client-test)
-    gradle :tconstruct:runClientGameTest
+    client_game_test
     echo "Screenshots: $SCREENSHOT_DIR"
     ;;
   client)
@@ -131,7 +143,7 @@ case "$command" in
     gradle clean
     remove_run_dirs
     gradle build
-    gradle :tconstruct:runClientGameTest
+    client_game_test
     echo "Screenshots: $SCREENSHOT_DIR"
     ;;
   *)

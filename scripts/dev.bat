@@ -43,6 +43,7 @@ echo   reset        clean + delete dev run folders (test worlds, logs, options)
 echo   build        Compile, unit tests and server GameTests
 echo   test         Unit tests and server GameTests only
 echo   client-test  Client game test: boots to title, opens a world, saves screenshots
+echo                (with TF_ACCEPT_EULA=1 also joins an in-process dedicated server)
 echo   client       Start the dev client (tconstruct + mantle)
 echo   server       Start the dev server (needs TF_ACCEPT_EULA=1, see below)
 echo   all          reset, build, client-test: full fresh verification
@@ -76,7 +77,8 @@ call "%GRADLEW%" test :mantle:runGameTest :tconstruct:runGameTest || goto :fail
 goto :done
 
 :client_test
-call "%GRADLEW%" :tconstruct:runClientGameTest || goto :fail
+call :eula_arg
+call "%GRADLEW%" :tconstruct:runClientGameTest %EULA_ARG% || goto :fail
 echo Screenshots: tconstruct\build\run\clientGameTest\screenshots
 goto :done
 
@@ -98,9 +100,17 @@ goto :done
 :all
 call :reset_dirs || goto :fail
 call "%GRADLEW%" build || goto :fail
-call "%GRADLEW%" :tconstruct:runClientGameTest || goto :fail
+call :eula_arg
+call "%GRADLEW%" :tconstruct:runClientGameTest %EULA_ARG% || goto :fail
 echo Screenshots: tconstruct\build\run\clientGameTest\screenshots
 goto :done
+
+:eula_arg
+rem the client game test's dedicated server runs only with the EULA accepted, same switch as the dev server
+set "EULA_ARG="
+if "%TF_ACCEPT_EULA%"=="1" set "EULA_ARG=-Pminecraft_eula=true"
+if not "%TF_ACCEPT_EULA%"=="1" echo Note: TF_ACCEPT_EULA is not 1, so the dedicated server client game test is skipped.
+exit /b 0
 
 rem --- helpers ---
 

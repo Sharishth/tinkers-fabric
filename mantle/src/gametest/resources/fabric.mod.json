@@ -19,10 +19,12 @@
 			"slimeknights.mantle.gametest.registration.RegistrationObjectsGameTest",
 			"slimeknights.mantle.gametest.registration.WoodRegistrationGameTest",
 			"slimeknights.mantle.gametest.data.LoadableGameTest",
+			"slimeknights.mantle.gametest.data.LoadableRoundTripGameTest",
 			"slimeknights.mantle.gametest.data.PredicateGameTest",
 			"slimeknights.mantle.gametest.data.UtilGameTest",
 			"slimeknights.mantle.gametest.data.ReloadListenerGameTest",
 			"slimeknights.mantle.gametest.network.NetworkGameTest",
+			"slimeknights.mantle.gametest.network.PayloadRoundTripGameTest",
 			"slimeknights.mantle.gametest.command.CommandGameTest",
 			"slimeknights.mantle.gametest.command.GeneratedPackGameTest",
 			"slimeknights.mantle.gametest.event.MantleEventsGameTest"

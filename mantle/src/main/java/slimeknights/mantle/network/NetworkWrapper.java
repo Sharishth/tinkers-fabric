@@ -19,6 +19,8 @@ import slimeknights.mantle.Mantle;
 import slimeknights.mantle.network.packet.IServerboundPacket;
 
 import java.util.Collection;
+import java.util.Collections;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -36,6 +38,8 @@ public class NetworkWrapper {
   private final String modId;
   /** Ids registered as clientbound, checked before sending so a mistake fails at the call site */
   private final Set<Identifier> clientbound = ConcurrentHashMap.newKeySet();
+  /** Codec registered for each payload id, both directions, as Fabric received it */
+  private final Map<Identifier, StreamCodec<RegistryFriendlyByteBuf, ?>> codecs = new ConcurrentHashMap<>();
 
   /**
    * Creates a network for one mod.
@@ -60,6 +64,7 @@ public class NetworkWrapper {
     StreamCodec<RegistryFriendlyByteBuf, T> logged = logErrors(type, codec);
     PayloadTypeRegistry.clientboundPlay().register(type, logged);
     clientbound.add(type.id());
+    codecs.put(type.id(), logged);
   }
 
   /**
@@ -87,6 +92,16 @@ public class NetworkWrapper {
     if (!ServerPlayNetworking.registerGlobalReceiver(type, handler)) {
       throw new IllegalStateException("Payload " + type.id() + " already has a server handler; register it only once");
     }
+    codecs.put(type.id(), logged);
+  }
+
+  /**
+   * Gets the codec registered for each payload id of this network.
+   * WHY: Fabric cannot list registered payloads, and tests must round-trip every one through the codec players use.
+   * @return  Unmodifiable view, payload id to codec
+   */
+  public Map<Identifier, StreamCodec<RegistryFriendlyByteBuf, ?>> registeredCodecs() {
+    return Collections.unmodifiableMap(codecs);
   }
 
   /** Rejects payload ids outside this network's namespace */
