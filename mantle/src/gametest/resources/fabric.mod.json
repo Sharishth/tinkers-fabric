@@ -27,7 +27,8 @@
 			"slimeknights.mantle.gametest.network.PayloadRoundTripGameTest",
 			"slimeknights.mantle.gametest.command.CommandGameTest",
 			"slimeknights.mantle.gametest.command.GeneratedPackGameTest",
-			"slimeknights.mantle.gametest.event.MantleEventsGameTest"
+			"slimeknights.mantle.gametest.event.MantleEventsGameTest",
+			"slimeknights.mantle.gametest.item.MantleItemGameTest"
 		]
 	},
 	"depends": {

@@ -12,6 +12,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 /**
  * Helpers for translation keys and tooltips.
@@ -67,11 +68,24 @@ public final class TranslationHelper {
 
   /** Adds the stack's {@code <description id>.tooltip} lines when translated */
   public static void addOptionalTooltip(ItemStack stack, List<Component> tooltip) {
+    addOptionalTooltip(stack, (Consumer<Component>) tooltip::add);
+  }
+
+  /**
+   * Adds the stack's {@code <description id>.tooltip} lines when translated.
+   * Takes the line consumer 26.x passes to {@code Item.appendHoverText}.
+   */
+  public static void addOptionalTooltip(ItemStack stack, Consumer<Component> tooltip) {
     addOptionalTooltip(stack.getItem().getDescriptionId() + ".tooltip", tooltip);
   }
 
   /** Adds the key's translated lines when translated */
   public static void addOptionalTooltip(String key, List<Component> tooltip) {
+    addOptionalTooltip(key, (Consumer<Component>) tooltip::add);
+  }
+
+  /** Adds the key's translated lines when translated, to a 26.x tooltip line consumer */
+  public static void addOptionalTooltip(String key, Consumer<Component> tooltip) {
     String translated = Language.getInstance().getOrDefault(key);
     if (canTranslate(key, translated)) {
       addEachLine(translated, tooltip);
@@ -80,8 +94,13 @@ public final class TranslationHelper {
 
   /** Adds each line of the text as a gray tooltip line */
   public static void addEachLine(String text, List<Component> tooltip) {
+    addEachLine(text, (Consumer<Component>) tooltip::add);
+  }
+
+  /** Adds each line of the text as a gray tooltip line, to a 26.x tooltip line consumer */
+  public static void addEachLine(String text, Consumer<Component> tooltip) {
     for (String line : text.split("\n")) {
-      tooltip.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
+      tooltip.accept(Component.literal(line).withStyle(ChatFormatting.GRAY));
     }
   }
 

@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -23,12 +24,18 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import slimeknights.mantle.item.BlockTooltipItem;
+import slimeknights.mantle.item.EdibleItem;
+import slimeknights.mantle.item.TooltipItem;
 import slimeknights.mantle.registration.deferred.ArgumentTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.AttributeDeferredRegister;
 import slimeknights.mantle.registration.deferred.BlockDeferredRegister;
@@ -105,6 +112,20 @@ public class RegistrationTestContent implements ModInitializer {
   /* T-17 content */
   public static final ArgumentTypeDeferredRegister ARGUMENT_TYPES = new ArgumentTypeDeferredRegister(NAMESPACE);
   public static final RegistryObject<SingletonArgumentInfo<TestArgument>> TEST_ARGUMENT = ARGUMENT_TYPES.registerSingleton("test_argument", TestArgument.class, TestArgument::new);
+
+  /* T-21a content */
+  /** Has a translated tooltip in the test mod's en_us.json */
+  public static final ItemObject<TooltipItem> TOOLTIP_ITEM = ITEMS.register("tooltip_item", TooltipItem::new);
+  /** Block whose item has a translated tooltip */
+  public static final ItemObject<Block> TOOLTIP_BLOCK = BLOCKS.register("tooltip_block", BlockBehaviour.Properties::of, BlockTooltipItem::new);
+  /** Food that gives speed when eaten; no tooltip translation */
+  public static final ItemObject<EdibleItem> EDIBLE_ITEM = ITEMS.register("edible_item", props -> new EdibleItem(
+    new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build(),
+    Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 100))).build(),
+    props));
+  /** Food without effects, through the constructor that uses vanilla's default consumable */
+  public static final ItemObject<EdibleItem> PLAIN_FOOD = ITEMS.register("plain_food", props -> new EdibleItem(
+    new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build(), props));
 
   @Override
   public void onInitialize() {

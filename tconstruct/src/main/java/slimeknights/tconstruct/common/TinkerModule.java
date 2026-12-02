@@ -25,6 +25,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import slimeknights.mantle.item.BlockTooltipItem;
+import slimeknights.mantle.item.TooltipItem;
 import slimeknights.mantle.registration.deferred.BlockEntityTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.EntityTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.EnumDeferredRegister;
@@ -37,6 +39,7 @@ import slimeknights.tconstruct.common.registration.BlockDeferredRegisterExtensio
 import slimeknights.tconstruct.common.registration.ItemDeferredRegisterExtension;
 
 import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 /**
@@ -76,7 +79,12 @@ public abstract class TinkerModule {
   protected static final UnaryOperator<Item.Properties> UNSTACKABLE_PROPS = props -> props.stacksTo(1);
   /** Plain block item for a block */
   protected static final BiFunction<Block, Item.Properties, BlockItem> BLOCK_ITEM = BlockItem::new;
-  // TODO(T-21a): TOOLTIP_BLOCK_ITEM, UNSTACKABLE_BLOCK_ITEM and TOOLTIP_ITEM need Mantle's TooltipItem and BlockTooltipItem
+  /** Block item showing its {@code .tooltip} translation */
+  protected static final BiFunction<Block, Item.Properties, BlockItem> TOOLTIP_BLOCK_ITEM = BlockTooltipItem::new;
+  /** Unstackable block item showing its {@code .tooltip} translation */
+  protected static final BiFunction<Block, Item.Properties, BlockItem> UNSTACKABLE_BLOCK_ITEM = (block, props) -> new BlockTooltipItem(block, UNSTACKABLE_PROPS.apply(props));
+  /** Item factory for an item showing its {@code .tooltip} translation */
+  protected static final Function<Item.Properties, Item> TOOLTIP_ITEM = TooltipItem::new;
 
   /** Queues every register for {@link slimeknights.mantle.registration.deferred.RegistrationQueue#flush()} */
   public static void initRegisters() {
