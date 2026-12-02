@@ -11,6 +11,20 @@ An **unofficial**, community-made port of [Tinkers' Construct](https://github.co
 > [!WARNING]
 > Pre-alpha. There is no playable build yet. The port is being built milestone by milestone (see [PORTING.md](PORTING.md)).
 
+## Current state
+
+As of 2026-12-02: milestone 1 of 8 is done and merged into `main`. **Tinkers' Construct content (tools, smeltery, blocks, items) is not ported yet**, so there is nothing to play with in survival.
+
+| Area | State |
+|---|---|
+| Build | Builds from source with Java 25 (`scripts\dev.bat build`); produces the `tconstruct` jar with Mantle inside |
+| Game start | The client reaches the title screen and opens worlds with both mods loaded; the game test server starts too |
+| Mantle library (M1) | Done: registration, data loading (loadables, reload listeners, data maps), config files, networking, commands, soulbound items, offhand attack cooldown |
+| Usable in game now | `/mantle` commands: list tags (`tags view`, `tags for held/targeted/id`), dump tags to files, add or remove tag entries and disable recipes or structure sets through a generated data pack, find which pack provides a file (`sources data`), set hunger. Client side: `/mantle_client sources assets` for resource packs. Items in the `mantle:soulbound` item tag stay with you when you die (the tag is empty unless a data pack fills it) |
+| Tinkers' Construct (M2-M8) | Not started. Next is M2: register every Tinkers block and item, tags, creative tabs. Tools, crafting stations, smeltery, combat, books and world generation follow in M3-M8 |
+| Tests | 115 unit tests, 76 server game tests and client game tests, all passing. A client against a separate dedicated server is covered by a test that only runs once you accept the Minecraft EULA (`TF_ACCEPT_EULA=1`) |
+| Known gaps | Mantle parts that need later systems (book, fluids, recipe conditions, loot) arrive with those milestones; each is listed with its reason in [PORTING.md](PORTING.md) |
+
 ## Features
 
 The goal is feature parity with Tinkers' Construct 3.x (Forge 1.20.1), rewritten for Fabric:
@@ -28,8 +42,8 @@ Anything not yet ported, or left out on purpose, is listed with its reason in [P
 | Component | Version |
 |---|---|
 | Minecraft | 26.3 |
-| Fabric Loader | 0.19.5 or newer |
-| Fabric API | 0.161.0+26.3 or newer |
+| Fabric Loader | 0.20.1 or newer (older 0.19.x is planned to be checked at T-24) |
+| Fabric API | 0.165.0+26.3 or newer (the version it is built and tested with) |
 | [Forge Config API Port](https://modrinth.com/mod/forge-config-api-port) | 26.3.1 or newer; a separate mod you install yourself, it is not bundled |
 | Java | 25 |
 
