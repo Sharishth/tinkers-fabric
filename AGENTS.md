@@ -52,6 +52,7 @@ This file loads every session (CLAUDE.md imports it). Keep it under 70 lines. `.
 - `stay`: work on the current branch, no question asked.
 - On a branch: record its name in the task row notes and in `01` State. When done (tests green, scan clean), ask before merging or pushing; the `done:` line from `forge.py branch` has the exact commands. Delete a branch only after its merge, and only with a yes.
 - Never rebase, force-push or rewrite shared history without asking.
+- Names (user rule 2026-12-02): one branch per milestone, `feat/m<n>-<slug>` plus `-m<minecraft_version>-fl<loader_version>-fa<fabric_api_version without +mc>-j<java_version>` from `gradle.properties` at creation, e.g. `feat/m2-tinkers-skeleton-m26.3-fl0.20.1-fa0.165.0-j25`; append it to any name `forge.py branch` suggests. Only `main` has no suffix. A version bump gets a new branch, not a rename.
 
 ## Rules
 

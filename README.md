@@ -60,7 +60,8 @@ Requirements are pinned in [gradle.properties](gradle.properties) (Java, Minecra
 | Daily commands: build, test, client-test, client, server | `scripts\dev.bat help` | `scripts/dev.sh help` |
 
 - `clean_env` never touches other projects' caches unless you add `-Deep` / `--deep`.
-- The dev server needs the Minecraft EULA; the scripts only accept it when you set `TF_ACCEPT_EULA=1`.
+- The dev server needs the Minecraft EULA; the scripts only accept it when you set `TF_ACCEPT_EULA=1`. The same switch lets `client-test` run its dedicated server test.
+- Branch names: every branch except `main` ends with the versions it is built against, taken from `gradle.properties` when the branch is cut: `-m<minecraft>-fl<fabric loader>-fa<fabric api>-j<java>`, for example `feat/m1-mantle-core-m26.3-fl0.20.1-fa0.165.0-j25` (the Fabric API's `+26.3` part is dropped). A later port to newer Minecraft, Fabric or Java versions gets its own branches, so each name says what it targets.
 - Agents and contributors: start with [AGENTS.md](AGENTS.md); porting status and rules are in [PORTING.md](PORTING.md).
 
 ## Mod id
