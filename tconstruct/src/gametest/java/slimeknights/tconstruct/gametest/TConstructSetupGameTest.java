@@ -8,6 +8,7 @@ import slimeknights.mantle.Mantle;
 import slimeknights.mantle.registration.deferred.RegistrationQueue;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.common.TinkerModule;
+import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.common.network.TinkerNetwork;
 import slimeknights.tconstruct.common.network.UpdateNeighborsPacket;
@@ -58,6 +59,13 @@ public class TConstructSetupGameTest {
     // FCAP loads common configs when registered, so the entrypoint's registration is enough
     helper.assertTrue(Config.commonSpec.isLoaded(), "tconstruct common config is not loaded");
     helper.assertTrue(Config.COMMON.glassRecipeFix.get(), "glassRecipeFix should keep its default in tests");
+    helper.succeed();
+  }
+
+  @GameTest
+  public void tagsAreMarkedLoaded(GameTestHelper helper) {
+    // Fabric's TAGS_LOADED fired when the test world's data loaded (T-22a)
+    helper.assertTrue(TinkerTags.isTagsLoaded(), "TinkerTags did not see the tag load");
     helper.succeed();
   }
 

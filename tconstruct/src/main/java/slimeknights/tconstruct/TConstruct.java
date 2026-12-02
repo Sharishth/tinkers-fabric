@@ -10,6 +10,7 @@ import slimeknights.mantle.Mantle;
 import slimeknights.mantle.registration.deferred.RegistrationQueue;
 import slimeknights.mantle.util.TranslationHelper;
 import slimeknights.tconstruct.common.Sounds;
+import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.common.TinkerModule;
 import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.common.network.TinkerNetwork;
@@ -70,7 +71,8 @@ public class TConstruct implements ModInitializer {
     Sounds.register();
     // payload types must be known on both sides before any send, and this entrypoint runs on both
     TinkerNetwork.setup();
-    // TinkerTags needs no init: 26.x tag keys register nothing (T-22 keeps the tag data)
+    // tag keys register nothing in 26.x; init only listens for the first tag load (T-22b keeps the tag data)
+    TinkerTags.init();
 
     // TODO(T-77): compat plugins (Immersive Engineering, JSON Things, Diet, Crafting Tweaks, Dummmmmmy) behind FabricLoader.isModLoaded
 
