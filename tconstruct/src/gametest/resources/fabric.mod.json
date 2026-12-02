@@ -13,7 +13,8 @@
 			"slimeknights.tconstruct.gametest.network.NetworkTestClient"
 		],
 		"fabric-gametest": [
-			"slimeknights.tconstruct.gametest.TConstructSmokeGameTest"
+			"slimeknights.tconstruct.gametest.TConstructSmokeGameTest",
+			"slimeknights.tconstruct.gametest.TConstructSetupGameTest"
 		],
 		"fabric-client-gametest": [
 			"slimeknights.tconstruct.gametest.TConstructBootClientGameTest",

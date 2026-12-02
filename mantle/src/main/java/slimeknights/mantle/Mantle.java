@@ -2,6 +2,7 @@ package slimeknights.mantle;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -30,6 +31,10 @@ public class Mantle implements ModInitializer {
    * WHY: upstream used "forge" on 1.20 and planned "c" for 1.21+; Fabric and 26.x vanilla use "c".
    */
   public static final String COMMON = "c";
+  /** Entrypoint key for ModInitializers that must run after Mantle's own initialization (D-26) */
+  public static final String MAIN_ENTRYPOINT = "mantle:main";
+  /** Entrypoint key for ClientModInitializers that must run after Mantle's client initialization (D-26) */
+  public static final String CLIENT_ENTRYPOINT = "mantle:client";
 
   /** Instance of this mod, set once Fabric runs the entrypoint */
   public static Mantle instance;
@@ -58,6 +63,9 @@ public class Mantle implements ModInitializer {
     // registers queued above (data components) are written once, at the end (D-18)
     RegistrationQueue.flush();
     logger.info("Mantle initialized");
+    // WHY: Fabric runs "main" entrypoints in no dependency order (Tinkers ran before Mantle), so mods that need
+    // Mantle's registry entries and events use this entrypoint key, invoked once Mantle is ready (D-26)
+    FabricLoader.getInstance().invokeEntrypoints(MAIN_ENTRYPOINT, ModInitializer.class, ModInitializer::onInitialize);
   }
 
   /**

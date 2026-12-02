@@ -20,6 +20,9 @@ public class TConstructBootClientGameTest implements FabricClientGameTest {
     // Mantle's client config loads from its client entrypoint, long before the title screen
     require(Config.CLIENT_SPEC.isLoaded(), "Mantle client config is not loaded at the title screen");
     require(!Config.SERVER_SPEC.isLoaded(), "Mantle server config is loaded without a world");
+    // Tinkers registers its client spec from its own client entrypoint (T-20)
+    require(slimeknights.tconstruct.common.config.Config.clientSpec.isLoaded(), "Tinkers client config is not loaded at the title screen");
+    require(slimeknights.tconstruct.common.config.Config.commonSpec.isLoaded(), "Tinkers common config is not loaded at the title screen");
     // WHY: the title menu fades in; without a wait the screenshot shows a half-transparent menu
     context.waitTicks(TITLE_FADE_IN_TICKS);
     context.takeScreenshot("tconstruct-title-screen");

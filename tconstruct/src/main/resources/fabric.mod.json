@@ -16,6 +16,14 @@
 	},
 	"license": "MIT",
 	"environment": "*",
+	"entrypoints": {
+		"mantle:main": [
+			"slimeknights.tconstruct.TConstruct"
+		],
+		"mantle:client": [
+			"slimeknights.tconstruct.shared.client.TinkerClient"
+		]
+	},
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
