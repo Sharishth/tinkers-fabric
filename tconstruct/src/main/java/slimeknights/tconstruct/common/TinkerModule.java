@@ -149,8 +149,8 @@ public abstract class TinkerModule {
     return builder(color, SoundType.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F, 7.0F).ignitedByLava();
   }
 
-  /** State predicate that is always false */
-  private static boolean never(BlockState state, BlockGetter level, BlockPos pos) {
+  /** State predicate that is always false; vanilla's Blocks.never is private in 26.3 */
+  protected static boolean never(BlockState state, BlockGetter level, BlockPos pos) {
     return false;
   }
 
