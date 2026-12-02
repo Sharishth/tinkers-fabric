@@ -16,13 +16,15 @@
 			"slimeknights.tconstruct.gametest.TConstructSmokeGameTest",
 			"slimeknights.tconstruct.gametest.TConstructSetupGameTest",
 			"slimeknights.tconstruct.gametest.world.WorldBlocksGameTest",
-			"slimeknights.tconstruct.gametest.world.WorldPlantsGameTest"
+			"slimeknights.tconstruct.gametest.world.WorldPlantsGameTest",
+			"slimeknights.tconstruct.gametest.world.WorldHeadsGameTest"
 		],
 		"fabric-client-gametest": [
 			"slimeknights.tconstruct.gametest.TConstructBootClientGameTest",
 			"slimeknights.tconstruct.gametest.network.NetworkClientGameTest",
 			"slimeknights.tconstruct.gametest.command.CommandClientGameTest",
-			"slimeknights.tconstruct.gametest.network.DedicatedServerClientGameTest"
+			"slimeknights.tconstruct.gametest.network.DedicatedServerClientGameTest",
+			"slimeknights.tconstruct.gametest.world.HeadsClientGameTest"
 		]
 	},
 	"depends": {

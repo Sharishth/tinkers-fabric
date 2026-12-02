@@ -22,6 +22,10 @@ class ConfigTest {
     assertEquals(List.of("recipes", "glassRecipeFix"), common.glassRecipeFix.getPath());
     assertEquals(List.of("recipes", "ore_rates", "foundry_byproduct", "nuggetsPerMetal"), common.foundryByproductRate.nuggetsPerMetal.getPath());
     assertEquals(List.of("loot", "wanderer_ancient_tool_weight"), common.wandererAncientToolWeight.getPath());
+    // one head drop switch per head, inside recipes like upstream
+    assertEquals(slimeknights.tconstruct.world.TinkerHeadType.values().length, common.headDrops.size());
+    assertEquals(List.of("recipes", "heads", "zombified_piglin"), common.headDrops.get(slimeknights.tconstruct.world.TinkerHeadType.ZOMBIFIED_PIGLIN).getPath());
+    assertTrue(common.headDrops.get(slimeknights.tconstruct.world.TinkerHeadType.BLAZE).getDefault());
     assertEquals(List.of("compatability", "allowIngotlessAlloys"), common.allowIngotlessAlloys.getPath());
     assertEquals(List.of("debug", "logInvalidToolStack"), common.logInvalidToolStack.getPath());
   }

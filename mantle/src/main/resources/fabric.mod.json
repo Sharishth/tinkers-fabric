@@ -25,7 +25,11 @@
 		]
 	},
 	"mixins": [
-		"mantle.mixins.json"
+		"mantle.mixins.json",
+		{
+			"config": "mantle.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

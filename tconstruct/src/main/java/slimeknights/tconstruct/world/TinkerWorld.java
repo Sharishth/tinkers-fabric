@@ -8,7 +8,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.SlimeBlock;
+import net.minecraft.world.level.block.WallSkullBlock;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.OffsetType;
@@ -29,6 +35,8 @@ import slimeknights.tconstruct.world.block.CongealedSlimeBlock;
 import slimeknights.tconstruct.world.block.CrystalClusterBlock;
 import slimeknights.tconstruct.world.block.DirtType;
 import slimeknights.tconstruct.world.block.FoliageType;
+import slimeknights.tconstruct.world.block.PiglinHeadBlock;
+import slimeknights.tconstruct.world.block.PiglinWallHeadBlock;
 import slimeknights.tconstruct.world.block.SlimeFungusBlock;
 import slimeknights.tconstruct.world.block.SlimeGrassBlock;
 import slimeknights.tconstruct.world.block.SlimeLeavesBlock;
@@ -185,8 +193,21 @@ public final class TinkerWorld extends TinkerModule {
     new GeodeStyle(MapColor.COLOR_PURPLE, Sounds.ENDER_CRYSTAL, Sounds.ENDER_CRYSTAL_CHIME.getSound(), Sounds.ENDER_CRYSTAL_CLUSTER, 7), UnaryOperator.identity());
   // TODO(T-80): geode feature and biome keys (earth/sky/ichor/ender geode); 26.x replaced configured features
 
-  // TODO(T-71): heads (TinkerHeadType, skull and wall skull blocks, head items, skull block entity blocks, Config recipes.heads);
-  // 26.3 skull rendering keeps skins in a private map per skull type, so heads come with their renderer (D-27)
+  // heads
+  public static final EnumObject<TinkerHeadType, SkullBlock> heads = BLOCKS.registerEnumNoItem(TinkerHeadType.values(), "head",
+    type -> headProps(), (type, props) -> type.isPiglin() ? new PiglinHeadBlock(type, props) : new SkullBlock(type, props));
+  /** Wall heads drop and are named as their standing head, like vanilla wall skulls */
+  public static final EnumObject<TinkerHeadType, WallSkullBlock> wallHeads = BLOCKS.registerEnumNoItem(TinkerHeadType.values(), "wall_head",
+    type -> headProps().overrideLootTable(heads.get(type).getLootTable()).overrideDescription(heads.get(type).getDescriptionId()),
+    (type, props) -> type.isPiglin() ? new PiglinWallHeadBlock(type, props) : new WallSkullBlock(type, props));
+  /**
+   * Head items: worn on the head, and the head's own mob sees the wearer half as well.
+   * WHY components: 26.x item data replaces upstream's Forge LivingVisibilityEvent; the enderman mask is the
+   * vanilla gaze_disguise_equipment tag (data, T-22b)
+   */
+  public static final EnumObject<TinkerHeadType, StandingAndWallBlockItem> headItems = ITEMS.registerEnum(TinkerHeadType.values(), "head",
+    (type, props) -> new StandingAndWallBlockItem(heads.get(type), wallHeads.get(type), Direction.DOWN,
+      props.useBlockDescriptionPrefix().rarity(Rarity.UNCOMMON).equippableUnswappable(EquipmentSlot.HEAD).loweredMobVisibility(type.getTypeKey())));
   // TODO(T-21e): entities without tools, particles; TODO(T-80): tool-wearing slimes, wanderer trade
 
   /** Registers one slime grass variant per foliage: nylium for nether foliage, grass otherwise */
@@ -233,6 +254,15 @@ public final class TinkerWorld extends TinkerModule {
     return builder(type.getMapColor(), SoundType.GRASS).replaceable().strength(0.75F).noCollision().randomTicks().pushReaction(PushReaction.POPPED);
   }
 
+  /**
+   * Properties of standing and wall heads.
+   * WHY noOcclusion: 26.3 vanilla heads set it; upstream copied 1.20 vanilla heads, which did not need it.
+   * No note block instrument: 26.x instruments are a fixed enum, as upstream also noted
+   */
+  private static BlockBehaviour.Properties headProps() {
+    return BlockBehaviour.Properties.of().strength(1.0F).pushReaction(PushReaction.POPPED).noOcclusion();
+  }
+
   /** Properties shared by the metal clusters */
   private static BlockBehaviour.Properties clusterProps() {
     return BlockBehaviour.Properties.of().forceSolidOn().noOcclusion().randomTicks().strength(2.5f).requiresCorrectToolForDrops().pushReaction(PushReaction.POPPED);
@@ -242,5 +272,8 @@ public final class TinkerWorld extends TinkerModule {
   public void commonSetup() {
     // WHY Fabric's registry: replaces upstream's Forge getBlockPathType; mobs avoid congealed slime as they avoid honey
     congealedSlime.forEach(block -> LandPathTypeRegistry.register(block, PathType.STICKY_HONEY, null));
+    // WHY Fabric's addValidBlock: heads use vanilla's skull block entity, which only accepts listed blocks (as signs, D-19)
+    heads.forEach(BlockEntityTypes.SKULL::addValidBlock);
+    wallHeads.forEach(BlockEntityTypes.SKULL::addValidBlock);
   }
 }

@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.common.network.client.TinkerClientNetwork;
+import slimeknights.tconstruct.world.client.WorldClientEvents;
 
 /**
  * Client entrypoint for Tinkers; replaces upstream's TinkerClient.onConstruct.
@@ -15,6 +16,7 @@ public class TinkerClient implements ClientModInitializer {
   public void onInitializeClient() {
     Config.registerClient();
     TinkerClientNetwork.register();
+    WorldClientEvents.init();
     // TODO(T-73): TinkerBook.initBook
     // TODO(T-74): ModifierIconManager, MaterialRenderInfoLoader, sprite transformers, color mappings, armor texture suppliers, modifier models
     // TODO(T-41): RecipeCacheInvalidator reload on client recipe updates

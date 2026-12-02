@@ -12,6 +12,10 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.utils.Orientation2D;
+import slimeknights.tconstruct.world.TinkerHeadType;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Tinkers config: a common spec (tconstruct-common.toml) and a client spec (tconstruct-client.toml).
@@ -33,7 +37,7 @@ public class Config {
     public final BooleanValue witherBoneDrop;
     public final BooleanValue slimeRecipeFix;
     public final BooleanValue glassRecipeFix;
-    // TODO(T-71): headDrops (Map<TinkerHeadType,BooleanValue>) in recipes.heads, once TinkerHeadType exists
+    public final Map<TinkerHeadType, BooleanValue> headDrops;
     public final DoubleValue repairKitAmount;
 
     // loot
@@ -137,8 +141,14 @@ public class Config {
       }
       builder.pop(); // ore_rates
 
-      // the heads section (recipes.heads) is added with TinkerHeadType, see the TODO on headDrops
-      builder.pop(); // recipes
+      builder.comment("Entity head drops when killed by a charged creeper").push("heads");
+      headDrops = new EnumMap<>(TinkerHeadType.class);
+      for (TinkerHeadType headType : TinkerHeadType.values()) {
+        headDrops.put(headType, builder
+          .translation("tconstruct.configgui.heads." + headType.getSerializedName())
+          .define(headType.getSerializedName(), true));
+      }
+      builder.pop(2); // heads, recipes
 
       builder.comment(
         "Options related to loot table injections. Note some of the changes are done via global loot managers, these only control injecting loot into loot pools",
