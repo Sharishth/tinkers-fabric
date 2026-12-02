@@ -38,6 +38,8 @@ public class Mantle implements ModInitializer {
 
   /** Instance of this mod, set once Fabric runs the entrypoint */
   public static Mantle instance;
+  /** True once Mantle's setup and registration finished, just before "mantle:main" entrypoints run */
+  private static volatile boolean initialized = false;
 
   @Override
   public void onInitialize() {
@@ -63,9 +65,19 @@ public class Mantle implements ModInitializer {
     // registers queued above (data components) are written once, at the end (D-18)
     RegistrationQueue.flush();
     logger.info("Mantle initialized");
+    initialized = true;
     // WHY: Fabric runs "main" entrypoints in no dependency order (Tinkers ran before Mantle), so mods that need
     // Mantle's registry entries and events use this entrypoint key, invoked once Mantle is ready (D-26)
     FabricLoader.getInstance().invokeEntrypoints(MAIN_ENTRYPOINT, ModInitializer.class, ModInitializer::onInitialize);
+  }
+
+  /**
+   * Checks whether Mantle finished initializing.
+   * WHY not {@link #instance}: it is set first, before any of Mantle's registry entries exist (D-26).
+   * @return  True once Mantle's entries are registered
+   */
+  public static boolean isInitialized() {
+    return initialized;
   }
 
   /**

@@ -1,7 +1,10 @@
 package slimeknights.tconstruct.gametest;
 
+import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.gametest.framework.GameTestHelper;
+import slimeknights.mantle.Mantle;
 import slimeknights.mantle.registration.deferred.RegistrationQueue;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.common.TinkerModule;
@@ -28,6 +31,18 @@ public class TConstructSetupGameTest {
     for (TinkerModule module : TConstruct.instance.getModules()) {
       helper.assertTrue(module.getClass().getName().startsWith("slimeknights.tconstruct."), "module outside tconstruct: " + module.getClass().getName());
     }
+    helper.succeed();
+  }
+
+  @GameTest
+  public void tinkersStartsFromMantlesEntrypoint(GameTestHelper helper) {
+    // WHY: with a plain "main" entrypoint the guard only fails when Fabric happens to run Tinkers first (D-26)
+    FabricLoader loader = FabricLoader.getInstance();
+    helper.assertTrue(Mantle.isInitialized(), "Mantle did not finish initializing");
+    helper.assertTrue(loader.getEntrypoints(Mantle.MAIN_ENTRYPOINT, ModInitializer.class).contains(TConstruct.instance),
+      "TConstruct should be the instance Mantle started through " + Mantle.MAIN_ENTRYPOINT);
+    boolean inPlainMain = loader.getEntrypoints("main", ModInitializer.class).stream().anyMatch(TConstruct.class::isInstance);
+    helper.assertTrue(!inPlainMain, "TConstruct must not also be a plain main entrypoint");
     helper.succeed();
   }
 

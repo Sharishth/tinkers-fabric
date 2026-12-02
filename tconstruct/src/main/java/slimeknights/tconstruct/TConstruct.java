@@ -51,7 +51,7 @@ public class TConstruct implements ModInitializer {
   @Override
   public void onInitialize() {
     // Tinkers entries may read Mantle's while registering, so Mantle must have flushed first (D-26)
-    if (Mantle.instance == null) {
+    if (!Mantle.isInitialized()) {
       throw new IllegalStateException("Tinkers' Construct initialized before Mantle; list TConstruct under the \""
         + Mantle.MAIN_ENTRYPOINT + "\" entrypoint, not \"main\"");
     }

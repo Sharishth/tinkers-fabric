@@ -15,7 +15,11 @@ public final class TinkerClientNetwork {
 
   /** Registers every receiver; call once from the client entrypoint */
   public static void register() {
-    ClientPlayNetworking.registerGlobalReceiver(UpdateNeighborsPacket.TYPE, (payload, context) -> handleUpdateNeighbors(payload, context.client().level));
+    boolean registered = ClientPlayNetworking.registerGlobalReceiver(UpdateNeighborsPacket.TYPE, (payload, context) -> handleUpdateNeighbors(payload, context.client().level));
+    // a false result means another receiver owns the type and ours would never run
+    if (!registered) {
+      throw new IllegalStateException("Payload " + UpdateNeighborsPacket.TYPE.id() + " already has a client receiver; register it only once");
+    }
   }
 
   /** Updates neighbor shapes around the changed block, as the server would have */
