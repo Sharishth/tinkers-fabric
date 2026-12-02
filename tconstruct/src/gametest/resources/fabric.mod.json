@@ -14,7 +14,8 @@
 		],
 		"fabric-gametest": [
 			"slimeknights.tconstruct.gametest.TConstructSmokeGameTest",
-			"slimeknights.tconstruct.gametest.TConstructSetupGameTest"
+			"slimeknights.tconstruct.gametest.TConstructSetupGameTest",
+			"slimeknights.tconstruct.gametest.world.WorldBlocksGameTest"
 		],
 		"fabric-client-gametest": [
 			"slimeknights.tconstruct.gametest.TConstructBootClientGameTest",

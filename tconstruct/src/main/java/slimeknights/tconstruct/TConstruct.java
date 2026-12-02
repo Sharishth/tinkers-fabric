@@ -9,6 +9,7 @@ import org.apache.logging.log4j.Logger;
 import slimeknights.mantle.Mantle;
 import slimeknights.mantle.registration.deferred.RegistrationQueue;
 import slimeknights.mantle.util.TranslationHelper;
+import slimeknights.tconstruct.common.Sounds;
 import slimeknights.tconstruct.common.TinkerModule;
 import slimeknights.tconstruct.common.config.Config;
 import slimeknights.tconstruct.common.network.TinkerNetwork;
@@ -66,6 +67,7 @@ public class TConstruct implements ModInitializer {
     modules = createModules();
 
     TinkerModule.initRegisters();
+    Sounds.register();
     // payload types must be known on both sides before any send, and this entrypoint runs on both
     TinkerNetwork.setup();
     // TinkerTags needs no init: 26.x tag keys register nothing (T-22 keeps the tag data)
