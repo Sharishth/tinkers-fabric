@@ -76,7 +76,7 @@ public abstract class TinkerModule {
   protected static final UnaryOperator<Item.Properties> UNSTACKABLE_PROPS = props -> props.stacksTo(1);
   /** Plain block item for a block */
   protected static final BiFunction<Block, Item.Properties, BlockItem> BLOCK_ITEM = BlockItem::new;
-  // TODO(T-21): TOOLTIP_BLOCK_ITEM, UNSTACKABLE_BLOCK_ITEM and TOOLTIP_ITEM need Mantle's TooltipItem and BlockTooltipItem
+  // TODO(T-21a): TOOLTIP_BLOCK_ITEM, UNSTACKABLE_BLOCK_ITEM and TOOLTIP_ITEM need Mantle's TooltipItem and BlockTooltipItem
 
   /** Queues every register for {@link slimeknights.mantle.registration.deferred.RegistrationQueue#flush()} */
   public static void initRegisters() {

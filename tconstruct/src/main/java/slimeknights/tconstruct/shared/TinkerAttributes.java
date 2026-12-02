@@ -8,5 +8,5 @@ import slimeknights.tconstruct.common.TinkerModule;
  * extending it here gives the attributes the same construction order and {@link #commonSetup()} hook.
  */
 public final class TinkerAttributes extends TinkerModule {
-  // TODO(T-21): registry entries of this module, without behaviour
+  // TODO(T-21e): attribute entries
 }

@@ -33,7 +33,7 @@ public class Config {
     public final BooleanValue witherBoneDrop;
     public final BooleanValue slimeRecipeFix;
     public final BooleanValue glassRecipeFix;
-    // TODO(T-21): headDrops (Map<TinkerHeadType,BooleanValue>) in recipes.heads, once TinkerHeadType exists
+    // TODO(T-21b): headDrops (Map<TinkerHeadType,BooleanValue>) in recipes.heads, once TinkerHeadType exists
     public final DoubleValue repairKitAmount;
 
     // loot

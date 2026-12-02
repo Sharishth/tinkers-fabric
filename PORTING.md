@@ -15,7 +15,7 @@ Target: Minecraft 26.3, Fabric Loader, Fabric API, Java 25.
 | ID | Scope | Status |
 |---|---|---|
 | M1 | Mantle core: registries, helpers, data loading, config, networking, commands, events | done, merged into `main` 2026-12-02 (branch `feat/m1-mantle-core-m26.3-fl0.20.1-fa0.165.0-j25`) |
-| M2 | Tinkers skeleton: registries, items, blocks, tags, creative tab | in progress on `feat/m2-tinkers-skeleton-m26.3-fl0.20.1-fa0.165.0-j25` (T-20 entrypoints done) |
+| M2 | Tinkers skeleton: entrypoints, standalone items and blocks, tags, creative tabs (content that needs later systems is registered with them, D-27) | in progress on `feat/m2-tinkers-skeleton-m26.3-fl0.20.1-fa0.165.0-j25` (T-20 entrypoints done) |
 | M3 | Tool data model: materials, parts, stats, modifiers, tool stack data, tooltips | planned |
 | M4 | Crafting: part builder, tinker station, patterns, recipes, loot | planned |
 | M5 | Fluids and smeltery: melter, smeltery, foundry, casting, tanks | planned |
@@ -112,11 +112,11 @@ Every feature left out is listed here with its reason. Nothing is dropped silent
 | Deprecated Tinkers register aliases `ArgumentTypeDeferredRegister`, `AttributeDeferredRegister`, `EnumDeferredRegister`, `PotionDeferredRegister` | Tinkers `common/registration` | Upstream marked them for removal in favour of Mantle's classes, which are ported | none needed |
 | Remapping removed or renamed ids in old worlds (`TConstruct.missingMappings`: silky jewel, piglin heads, round plate, slime chestplate) | Tinkers `TConstruct` | Same as Mantle's `handleMissingMappings`: no Forge event and no alias API; worlds from the Forge version are not supported | I-009 |
 | Config options `extendFireProtectionSlots`, `extendBlastProtectionSlots` (`toolTweaks`, `ConfigurableAction`) | Tinkers `common/config` | They edited enchantment fields; 26.x enchantment slots are data, so this needs a data-side approach decided with armor (and must not change vanilla behaviour, T-85) | T-64 |
-| Config `recipes.heads` (head drops per `TinkerHeadType`); `OreRate` as an `IOreRate` | Tinkers `common/config` | Need `TinkerHeadType` and the melting recipe interfaces; the ore rate values are already in the file | T-21, T-54 |
+| Config `recipes.heads` (head drops per `TinkerHeadType`); `OreRate` as an `IOreRate` | Tinkers `common/config` | Need `TinkerHeadType` and the melting recipe interfaces; the ore rate values are already in the file | T-21b, T-54 |
 | TConstruct setup for later systems: `TinkerItemDisplays`, `MaterialRegistry.init`, `createKey`, `ToolDefinitionLoader`, `StationSlotLayoutLoader`, `TinkerRecipeTypes`, compat plugins, `gatherData` | Tinkers `TConstruct`, `TinkerModule` | Each comes with its system; marked `TODO(T-nn)` at the call site | T-70, T-30, T-35, T-32, T-41, T-77, T-24 |
 | Tinkers payloads other than `update_neighbors` (30 packets) | Tinkers `*/network` | Each needs its system (block entity storage, materials, stations, modifiers, smeltery); listed by task in `TinkerNetwork.setup` | T-30..T-66 |
 | Registers `FLUIDS`, `DATA_SERIALIZERS`, `GLOBAL_LOOT_MODIFIERS`; `FluidDeferredRegisterExtension` | Tinkers `TinkerModule`, `common/registration` | Need Fabric fluids (26.3 has no vanilla entity data serializer registry), or Fabric loot events instead of Forge loot modifiers | T-50, T-45 |
-| Tooltip item helpers (`TOOLTIP_ITEM`, `TOOLTIP_BLOCK_ITEM`, `UNSTACKABLE_BLOCK_ITEM`), `registerGeode`/`GeodeItemObject`, `Sounds`, `TinkerEffect`, `TinkerDamageTypes` | Tinkers `TinkerModule`, `common` | Registered with the content that uses them (Mantle `TooltipItem`, crystal blocks, effects, damage type data) | T-21, T-24 |
+| Tooltip item helpers (`TOOLTIP_ITEM`, `TOOLTIP_BLOCK_ITEM`, `UNSTACKABLE_BLOCK_ITEM`), `registerGeode`/`GeodeItemObject`, `Sounds`, `TinkerEffect`, `TinkerDamageTypes` | Tinkers `TinkerModule`, `common` | Registered with the content that uses them (Mantle `TooltipItem`, crystal blocks, effects, damage type data) | T-21a, T-21b, T-21e, T-24 |
 | Part casts `registerCast(partItem, props)`; `acceptIfMaterial` | Tinkers `ItemDeferredRegisterExtension`, `TinkerModule` | Need tool parts and the material registry | T-43, T-30 |
 | `ClientEventBase` (block/item colour aliases) | Tinkers `common` | 26.x item tints are item model data; block colours move with client models | T-70 |
 

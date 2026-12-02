@@ -6,5 +6,6 @@ import slimeknights.tconstruct.common.TinkerModule;
  * Handles all the tables for tool creation.
  */
 public final class TinkerTables extends TinkerModule {
-  // TODO(T-21): registry entries of this module, without behaviour
+  // TODO(T-21f): pattern
+  // TODO(T-40): table blocks, block entities and menus
 }

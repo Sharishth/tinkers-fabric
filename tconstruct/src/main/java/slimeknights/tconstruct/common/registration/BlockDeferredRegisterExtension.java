@@ -8,5 +8,5 @@ public class BlockDeferredRegisterExtension extends BlockDeferredRegister {
     super(modID);
   }
 
-  // TODO(T-21): registerGeode and GeodeItemObject; they need the crystal blocks from world/block
+  // TODO(T-21b): registerGeode and GeodeItemObject; they need the crystal blocks from world/block
 }

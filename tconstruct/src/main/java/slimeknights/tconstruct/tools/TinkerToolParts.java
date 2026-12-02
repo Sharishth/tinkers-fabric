@@ -6,5 +6,5 @@ import slimeknights.tconstruct.common.TinkerModule;
  * Contains all tool part items.
  */
 public final class TinkerToolParts extends TinkerModule {
-  // TODO(T-21): registry entries of this module, without behaviour
+  // TODO(T-33): tool parts, repair kit, fake ingot and storage block
 }
