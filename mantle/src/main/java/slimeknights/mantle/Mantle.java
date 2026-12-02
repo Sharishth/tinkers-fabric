@@ -14,6 +14,8 @@ import slimeknights.mantle.config.Config;
 import slimeknights.mantle.data.predicate.MantlePredicates;
 import slimeknights.mantle.network.MantleNetwork;
 import slimeknights.mantle.registration.RegistrationHelper;
+import slimeknights.mantle.registration.deferred.RegistrationQueue;
+import slimeknights.mantle.util.OffhandCooldownTracker;
 
 /**
  * Central mod object for Mantle.
@@ -36,17 +38,24 @@ public class Mantle implements ModInitializer {
     instance = this;
     // the client config is registered by the client entrypoint, see Config.registerClient
     Config.registerServer();
-    // TODO(T-22): MantleTags.init (sign block entity types: vanilla's, see registerWood)
+    // MantleTags needs no init: 26.x tag keys register nothing
     MantlePredicates.register();
     // payload types must be known on both sides before any send, and this entrypoint runs on both
     MantleNetwork.registerPackets();
     registerArgumentTypes();
     MantleCommand.init();
-    // TODO(T-18): soulbound events (MantleEvents) and OffhandCooldownTracker
+    MantleEvents.init();
+    OffhandCooldownTracker.init();
     // TODO(T-44): recipe conditions, ingredients, TagPreference.init
+
     // TODO(T-45): LootTableInjector.init and global loot modifiers
+
     // TODO(T-50): FluidContainerTransferManager init and transfer deserializers
+
     // TODO(T-73): LecternBookItem right click on lecterns
+
+    // registers queued above (data components) are written once, at the end (D-18)
+    RegistrationQueue.flush();
     logger.info("Mantle initialized");
   }
 

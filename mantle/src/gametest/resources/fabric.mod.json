@@ -9,7 +9,8 @@
 		"main": [
 			"slimeknights.mantle.gametest.registration.RegistrationTestContent",
 			"slimeknights.mantle.gametest.data.ReloadTestContent",
-			"slimeknights.mantle.gametest.network.NetworkTestContent"
+			"slimeknights.mantle.gametest.network.NetworkTestContent",
+			"slimeknights.mantle.gametest.event.EventTestContent"
 		],
 		"fabric-gametest": [
 			"slimeknights.mantle.gametest.MantleSmokeGameTest",
@@ -23,7 +24,8 @@
 			"slimeknights.mantle.gametest.data.ReloadListenerGameTest",
 			"slimeknights.mantle.gametest.network.NetworkGameTest",
 			"slimeknights.mantle.gametest.command.CommandGameTest",
-			"slimeknights.mantle.gametest.command.GeneratedPackGameTest"
+			"slimeknights.mantle.gametest.command.GeneratedPackGameTest",
+			"slimeknights.mantle.gametest.event.MantleEventsGameTest"
 		]
 	},
 	"depends": {

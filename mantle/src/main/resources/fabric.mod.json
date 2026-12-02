@@ -24,6 +24,9 @@
 			"slimeknights.mantle.client.ClientEvents"
 		]
 	},
+	"mixins": [
+		"mantle.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
