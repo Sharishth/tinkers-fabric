@@ -3,11 +3,14 @@ package slimeknights.tconstruct.gametest.world;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.WallSkullBlock;
 import slimeknights.tconstruct.world.TinkerHeadType;
 import slimeknights.tconstruct.world.TinkerWorld;
@@ -33,6 +36,15 @@ public class HeadsClientGameTest implements FabricClientGameTest {
       singleplayer.getServer().runOnServer(server -> placeHeads(server.overworld(), server.getPlayerList().getPlayers().getFirst()));
       context.waitTicks(RENDER_TICKS);
       context.takeScreenshot("tconstruct-heads");
+      // worn heads go through vanilla's head layer, which uses the same skull models and skins (screenshots for a person)
+      for (TinkerHeadType worn : new TinkerHeadType[] {TinkerHeadType.BLAZE, TinkerHeadType.ENDERMAN}) {
+        singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+          .setItemSlot(EquipmentSlot.HEAD, new ItemStack(TinkerWorld.headItems.get(worn))));
+        context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+        context.waitTicks(RENDER_TICKS);
+        context.takeScreenshot("tconstruct-worn-" + worn.getSerializedName());
+      }
+      context.runOnClient(client -> client.options.setCameraType(CameraType.FIRST_PERSON));
     }
   }
 
