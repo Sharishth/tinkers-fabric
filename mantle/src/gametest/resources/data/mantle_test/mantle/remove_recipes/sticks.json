@@ -1,0 +1,4 @@
+{
+  "recipe_type": "minecraft:crafting",
+  "result": {"type": "mantle:set", "items": ["minecraft:stick"]}
+}

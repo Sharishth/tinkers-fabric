@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "tconstruct-gametest",
+	"version": "1.0.0",
+	"name": "Tinkers' Construct GameTests",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"slimeknights.tconstruct.gametest.network.NetworkTestContent"
+		],
+		"client": [
+			"slimeknights.tconstruct.gametest.network.NetworkTestClient"
+		],
+		"fabric-gametest": [
+			"slimeknights.tconstruct.gametest.TConstructSmokeGameTest"
+		],
+		"fabric-client-gametest": [
+			"slimeknights.tconstruct.gametest.TConstructBootClientGameTest",
+			"slimeknights.tconstruct.gametest.network.NetworkClientGameTest",
+			"slimeknights.tconstruct.gametest.command.CommandClientGameTest",
+			"slimeknights.tconstruct.gametest.network.DedicatedServerClientGameTest"
+		]
+	},
+	"depends": {
+		"tconstruct": "*"
+	}
+}

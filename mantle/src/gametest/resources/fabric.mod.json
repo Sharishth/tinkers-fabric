@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "mantle-gametest",
+	"version": "1.0.0",
+	"name": "Mantle GameTests",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"slimeknights.mantle.gametest.registration.RegistrationTestContent",
+			"slimeknights.mantle.gametest.data.ReloadTestContent",
+			"slimeknights.mantle.gametest.network.NetworkTestContent",
+			"slimeknights.mantle.gametest.event.EventTestContent"
+		],
+		"fabric-gametest": [
+			"slimeknights.mantle.gametest.MantleSmokeGameTest",
+			"slimeknights.mantle.gametest.ConfigGameTest",
+			"slimeknights.mantle.gametest.registration.RegistrationGameTest",
+			"slimeknights.mantle.gametest.registration.RegistrationObjectsGameTest",
+			"slimeknights.mantle.gametest.registration.WoodRegistrationGameTest",
+			"slimeknights.mantle.gametest.data.LoadableGameTest",
+			"slimeknights.mantle.gametest.data.LoadableRoundTripGameTest",
+			"slimeknights.mantle.gametest.data.PredicateGameTest",
+			"slimeknights.mantle.gametest.data.UtilGameTest",
+			"slimeknights.mantle.gametest.data.ReloadListenerGameTest",
+			"slimeknights.mantle.gametest.network.NetworkGameTest",
+			"slimeknights.mantle.gametest.network.PayloadRoundTripGameTest",
+			"slimeknights.mantle.gametest.command.CommandGameTest",
+			"slimeknights.mantle.gametest.command.GeneratedPackGameTest",
+			"slimeknights.mantle.gametest.event.MantleEventsGameTest"
+		]
+	},
+	"depends": {
+		"mantle": "*"
+	}
+}
